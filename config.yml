@@ -1,0 +1,59 @@
+resources: resources
+cad:
+  ship_model: CAD/Hull.stl
+  scale: 0.001
+    # Reference points for the 3 coordinate systems:
+  origins:
+    O: [0, 0, 0] # Equations of motion (n-frame)
+    G: [0, 0, 0] # Centre of gravity (b-frame)
+    W: [0, 0, 0] # Waterline (h-frame)
+
+hydrogen:
+  out: hydro-out
+  solver:
+    frequencies:
+      min: 0.05 # units of [rad/s]
+      max: 4.5 # units of [rad/s]
+      steps: 40 # Resolution 
+
+    directions:
+      min: 0 # units of  [rad * 2 * pi]
+      max: 2 # units of [rad * 2 * pi]
+      steps: 40 # Resolution 
+
+    dynamic_coeffs:
+      added_mass_file: A.csv # File for added mass coefficients
+      damping_file: B.csv # File for radiation damping coefficients
+      fk_diff_force_file_real: F_real.csv # File for Froude–Krylov + diffraction (real part)
+      fk_diff_force_file_complex: F_complex.csv # File for Froude–Krylov + diffraction (imag part)
+
+    runtime:
+      threads: -1 # Number of cpu cores to use in hydro code
+  
+  hydro_statics:
+    rho: 1027 # Water density
+    g: 9.81 # Gravitational constant
+    water_depth: 32 # Meters
+
+    static_coeffs:
+      stiffness: G.csv # File for the hydrostatic stiffness
+      inertia: M.csv # File for the inertia matrix
+
+  meta:
+    dof_map:
+      Surge: 1
+      Sway: 2
+      Heave: 3
+      Roll: 4
+      Pitch: 5
+      Yaw: 6
+
+    column_map:
+      wave_direction: dir
+      omega: w
+      complex: i
+      radiating_dof: row
+      influenced_dof: col
+      added_mass: A
+      radiation_damping: B
+      excitation_force: F
