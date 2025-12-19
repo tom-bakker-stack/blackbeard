@@ -26,6 +26,7 @@ body: cpt.FloatingBody = cpt.FloatingBody(
     dofs=cpt.rigid_body_dofs(rotation_center=com),
     center_of_mass=com
 )
+
 # 2 - Computing static coefficients
 statics = body.compute_hydrostatics(rho=CONFIG['hydrogen']['hydro_statics']['rho'], g=CONFIG['hydrogen']['hydro_statics']['g'])
 path_formatter = lambda x: os.path.join(CONFIG['resources'], CONFIG['hydrogen']['out'], x)
