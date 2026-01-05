@@ -1,1 +1,9 @@
-.DS_STRORE
+# macOS
+.DS_Store
+
+# Python
+__pycache__/
+*.py[cod]
+
+# git folder
+.git

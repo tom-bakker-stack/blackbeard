@@ -1,5 +1,6 @@
 from dataclasses import dataclass, field
 
+from typing import Any, Optional
 import pandas as pd
 import numpy as np
 import capytaine as cpt
@@ -19,12 +20,12 @@ class PotentialFlowProblem:
 
 
     def __post_init__(self):
-        self.rad_p: list[cpt.RadiationProblem]       = None # Radiation problems
-        self.diff_p: list[cpt.DiffractionProblem]    = None # Diffraction problems
-        self.results: list[any]                      = None # Stores the results of the solver
-        self.dataset: Dataset                        = None # Xarray Dataset format
-        self.df: pd.DataFrame                        = None # Dataframe format
-        self.omega                                   = np.array((*self.omega, np.inf)) # Adding infinte frequency to our problem space
+        self.rad_p: Optional[list[cpt.RadiationProblem]]       = None # Radiation problems
+        self.diff_p: Optional[list[cpt.DiffractionProblem]]    = None # Diffraction problems
+        self.results: Optional[list[Any]]                      = None # Stores the results of the solver
+        self.dataset: Optional[Dataset]                        = None # Xarray Dataset format
+        self.df: Optional[pd.DataFrame]                        = None # Dataframe format
+        self.omega                                             = np.array((*self.omega, np.inf)) # Adding infinte frequency to our problem space
 
     def build(self) -> 'PotentialFlowProblem':
         """
