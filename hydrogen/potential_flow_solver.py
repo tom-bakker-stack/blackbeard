@@ -67,6 +67,33 @@ class PotentialFlowProblem:
             progress_bar=True,
         )
         return self
+    
+    def to_df(self, column_map: dict, dof_map: dict) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame, pd.DataFrame]:
+        """
+        Convert results to a tuple of dataframes:
+            1. Added mass
+            2. Damping
+            3. Real part of excitation forces
+            4. Complex part of excitation forces
+
+        Parameters
+        ----------
+        column_map : dict
+            dict containing the mapping of column names
+        dof_map : dict
+            dict containing the order of degrees of freedom
+
+        Returns
+        -------
+        tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame, pd.DataFrame]
+            Hydrodynamic coefficients as listed above
+        """
+        assert self.results != None
+        # Results to dataset
+        self.dataset = cpt.assemble_dataset(self.results)
+        # Results to dataframe
+        self.df = separate_complex_values(self.dataset).to_dataframe()
+        return process(self.df, column_map=column_map, dof_map=dof_map)
 
     def save(self, A: str, B: str, F_real: str, F_complex: str, column_map: dict, dof_map: dict) -> 'PotentialFlowProblem':
         """
@@ -84,13 +111,8 @@ class PotentialFlowProblem:
         """
         assert self.results != None
         assert all([i.endswith('.csv') for i in [A, B, F_real, F_complex]])
-        # Results to dataset
-        self.dataset = cpt.assemble_dataset(self.results)
-        # Results to dataframe
-        self.df = separate_complex_values(self.dataset).to_dataframe()
-        # Extracted coefficients
         # Added mass
-        dA, dB, dF_r, dF_c = process(self.df, column_map, dof_map)
+        dA, dB, dF_r, dF_c = self.to_df(column_map, dof_map)
         dA.to_csv(A)
         # Damping
         dB.to_csv(B)
@@ -128,7 +150,7 @@ class PotentialFlowProblem:
     
     def setup_diffraction_problem(self, omega: float, wave_direction: float) -> cpt.DiffractionProblem: # for dof in body.dofs = radiating...
         """
-        The radiation coefficients allow us to compute the wave loads on the ship
+        The diffraction coefficients allow us to compute the wave loads on the ship
 
         Parameters
         ----------

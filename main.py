@@ -64,6 +64,6 @@ DC = CONFIG['hydrogen']['solver']['dynamic_coeffs']
 paths = [DC['added_mass_file'], DC['damping_file'], DC['fk_diff_force_file_real'], DC['fk_diff_force_file_complex']]
 problem.save(
     *(path_formatter(i) for i in paths),
-    CONFIG['hydrogen']['meta']['column_map'],
-    CONFIG['hydrogen']['meta']['dof_map'],
+    CONFIG['hydrogen']['meta']['column_map'], # type: ignore
+    CONFIG['hydrogen']['meta']['dof_map'], # type: ignore
 )
