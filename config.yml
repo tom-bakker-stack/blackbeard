@@ -1,6 +1,6 @@
 resources: resources
 cad:
-  ship_model: CAD/Hull.stl
+  ship_model: CAD/Hull_cleaned.stl
   scale: 0.001
     # Reference points for the 3 coordinate systems:
   origins:

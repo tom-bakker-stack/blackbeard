@@ -13,7 +13,7 @@ class PotentialFlowProblem:
     body: cpt.FloatingBody              # Body for which to solve the problem
     omega: np.ndarray                   # Wave frequencies to solve for [rad/s]
     wave_directions: np.ndarray         # Wave directions to solve for [rad]
-    water_depth: int                    # Depth of the water [m]
+    water_depth: float                  # Depth of the water [m]
     g: float = field(default=9.81)      # gravitational constant [m/s2]
     rho: float = field(default=1025)    # water density [kg/m3]
     n_jobs: int = field(default= -1)    # Number of processors to use

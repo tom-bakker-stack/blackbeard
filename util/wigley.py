@@ -178,6 +178,6 @@ class ModifiedWigleyHull:
             mesh=hull_mesh,
             lid_mesh=lid_mesh,
             center_of_mass=com,
-            dofs = cpt.rigid_body_dofs(rotation_center=com),
+            dofs = cpt.rigid_body_dofs(),
             name="Modified Wigley Hull",
         )

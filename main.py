@@ -23,7 +23,7 @@ mesh.vertices[:] *= CONFIG['cad']['scale']
 com = CONFIG['cad']['origins']['W']
 body: cpt.FloatingBody = cpt.FloatingBody(
     mesh=mesh,
-    dofs=cpt.rigid_body_dofs(rotation_center=com),
+    dofs=cpt.rigid_body_dofs(),
     center_of_mass=com
 )
 
@@ -51,7 +51,7 @@ problem = PotentialFlowProblem(
         CONFIG['hydrogen']['solver']['directions']['max'] * np.pi,
         CONFIG['hydrogen']['solver']['directions']['steps'],
     ),
-    water_depth = CONFIG['hydrogen']['hydro_statics']['water_depth'],
+    water_depth = np.inf,
     rho = CONFIG['hydrogen']['hydro_statics']['rho'],
     n_jobs = CONFIG['hydrogen']['solver']['runtime']['threads']
 ).build()
