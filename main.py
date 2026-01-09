@@ -23,9 +23,9 @@ mesh.vertices[:] *= CONFIG['cad']['scale']
 com = CONFIG['cad']['origins']['W']
 body: cpt.FloatingBody = cpt.FloatingBody(
     mesh=mesh,
-    dofs=cpt.rigid_body_dofs(),
     center_of_mass=com
 )
+body.add_all_rigid_body_dofs()
 
 # 2 - Computing static coefficients
 statics = body.compute_hydrostatics(rho=CONFIG['hydrogen']['hydro_statics']['rho'], g=CONFIG['hydrogen']['hydro_statics']['g'])
