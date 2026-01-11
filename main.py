@@ -33,6 +33,8 @@ body.add_all_rigid_body_dofs()
 
 # 2 - Computing static coefficients
 statics = body.compute_hydrostatics(rho=CONFIG['hydrogen']['hydro_statics']['rho'], g=CONFIG['hydrogen']['hydro_statics']['g'])
+print(statics.keys())
+raise Exception()
 path_formatter = lambda x: os.path.join(CONFIG['resources'], CONFIG['hydrogen']['out'], x)
 # Inertia matrix
 M: pd.DataFrame = statics['inertia_matrix'].to_pandas()
