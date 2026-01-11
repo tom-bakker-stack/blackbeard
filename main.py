@@ -21,10 +21,14 @@ mesh = cpt.load_mesh(file, extension)
 mesh.vertices[:] *= CONFIG['cad']['scale']
 # Center of mass
 com = CONFIG['cad']['origins']['W']
+# Translation of ship in heave direction
+mesh = mesh.translate_z(0.05)
+# Building body from mesh
 body: cpt.FloatingBody = cpt.FloatingBody(
     mesh=mesh,
-    center_of_mass=com
-)
+    center_of_mass=com,
+).immersed_part()
+# Ensuring all dofs are correctly added
 body.add_all_rigid_body_dofs()
 
 # 2 - Computing static coefficients

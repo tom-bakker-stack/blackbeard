@@ -6,7 +6,7 @@ cad:
   origins:
     O: [0, 0, 0] # Equations of motion (n-frame)
     G: [0, 0, 0] # Centre of gravity (b-frame)
-    W: [0, 0, 0] # Waterline (h-frame)
+    W: [0, 0, -0.2] # Waterline (h-frame)
 
 hydrogen:
   out: hydro-out
