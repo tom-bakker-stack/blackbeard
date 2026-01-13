@@ -8,6 +8,16 @@ from capytaine.io.xarray import separate_complex_values
 from xarray import Dataset
 from hydrogen.process_hydrodata import process
 
+# Latest setup of BEM solver capyatine
+# Default in Capytaine 2.3
+gf = cpt.Delhommeau(tabulation_nr=676, tabulation_rmax=100,
+                    tabulation_nz=372, tabulation_zmin=-251,
+                    tabulation_nb_integration_points=1001,
+                    tabulation_grid_shape="scaled_nemoh3",
+                    finite_depth_method="newer",
+                    finite_depth_prony_decomposition_method="python",
+                    gf_singularities="low_freq")
+
 @dataclass
 class PotentialFlowProblem:
     body: cpt.FloatingBody              # Body for which to solve the problem
@@ -61,7 +71,7 @@ class PotentialFlowProblem:
             object for which all problems defined are solved
         """
         assert self.rad_p is not None and self.diff_p is not None
-        self.results = cpt.BEMSolver().solve_all(
+        self.results = cpt.BEMSolver(green_function = gf, method='direct').solve_all(
             problems=self.rad_p + self.diff_p,
             n_jobs=self.n_jobs,
             progress_bar=True,
@@ -139,7 +149,6 @@ class PotentialFlowProblem:
         """
         return cpt.RadiationProblem(
             body=self.body,
-            free_surface= 0,
             water_depth=self.water_depth,
             omega=omega,
             forward_speed=0, # ASSUMING ZERO SPEED CONDITIONS HERE
@@ -166,7 +175,6 @@ class PotentialFlowProblem:
         """
         return cpt.DiffractionProblem(
             body=self.body,
-            free_surface=0,
             water_depth=self.water_depth,
             omega=omega,
             forward_speed=0, # ASSUMING ZERO SPEED CONDITIONS HERE

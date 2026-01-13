@@ -57,7 +57,7 @@ F = lambda x: Fr(x) + Fc(x) * 1j
 w = jnp.linspace(wA_mat.min(), wA_mat[:-1].max(), 1000, dtype=jnp.float32)
 
 # 5 - Visualising results
-if False:
+if True:
     # 5.1 - Added Mass
     figA, axA = plt.subplots(6, 6)
     show_6x6(figA, axA, w, A(w), False, 'b')
@@ -76,8 +76,7 @@ if False:
     show_6x1(figF, axF, wf_mat, jnp.abs(Fr_mat[:, 0, :] + Fc_mat[:, 0, :] * 1j), True, 'r')
     show_6x1(figF, axF, w, jnp.abs(F(jnp.vstack([w, jnp.zeros_like(w)]).T)), False)
     format_6x1(figF, axF, 'Force Transfer Function in Head waves', 'Frequency [rad/s]', 'FTF [N]', lambda x: f'F{x}')
-
-
+    plt.show()
 # 5.4 - Retardation Function
 t = jnp.linspace(0, 20, 1000)
 

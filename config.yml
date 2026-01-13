@@ -6,7 +6,7 @@ cad:
   origins:
     O: [0, 0, 0] # Equations of motion (n-frame)
     G: [0, 0, 0] # Centre of gravity (b-frame)
-    W: [0, 0, -0.2] # Waterline (h-frame)
+    W: [-0.4, 0, -0.2] # Waterline (h-frame)
 
 hydrogen:
   out: hydro-out
@@ -14,12 +14,12 @@ hydrogen:
     frequencies:
       min: 0.05 # units of [rad/s]
       max: 4.5 # units of [rad/s]
-      steps: 40 # Resolution 
+      steps: 80 # Resolution 
 
     directions:
-      min: 0 # units of  [rad * 2 * pi]
-      max: 2 # units of [rad * 2 * pi]
-      steps: 40 # Resolution 
+      min: 0 # degrees
+      max: 360 # degrees
+      steps: 80 # Resolution 
 
     dynamic_coeffs:
       added_mass_file: A.csv # File for added mass coefficients
@@ -31,9 +31,9 @@ hydrogen:
       threads: -1 # Number of cpu cores to use in hydro code
   
   hydro_statics:
-    rho: 1027 # Water density
+    rho: 1025 # Water density
     g: 9.81 # Gravitational constant
-    water_depth: 32 # Meters
+    water_depth: inf # Meters
 
     static_coeffs:
       stiffness: G.csv # File for the hydrostatic stiffness

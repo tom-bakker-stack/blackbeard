@@ -6,6 +6,7 @@ import numpy as np
 
 from ruamel.yaml import YAML
 from hydrogen.potential_flow_solver import PotentialFlowProblem
+from hydrogen.generate_lid_mesh import generate_lid
 
 # Loading config
 with open('config.yml') as f:
@@ -28,13 +29,13 @@ body: cpt.FloatingBody = cpt.FloatingBody(
     mesh=mesh,
     center_of_mass=com,
 ).immersed_part()
+
+body = generate_lid(body)
 # Ensuring all dofs are correctly added
 body.add_all_rigid_body_dofs()
 
 # 2 - Computing static coefficients
 statics = body.compute_hydrostatics(rho=CONFIG['hydrogen']['hydro_statics']['rho'], g=CONFIG['hydrogen']['hydro_statics']['g'])
-print(statics.keys())
-raise Exception()
 path_formatter = lambda x: os.path.join(CONFIG['resources'], CONFIG['hydrogen']['out'], x)
 # Inertia matrix
 M: pd.DataFrame = statics['inertia_matrix'].to_pandas()
@@ -52,11 +53,12 @@ problem = PotentialFlowProblem(
         CONFIG['hydrogen']['solver']['frequencies']['max'],
         CONFIG['hydrogen']['solver']['frequencies']['steps'],
     ),
-    wave_directions = np.linspace(
-        CONFIG['hydrogen']['solver']['directions']['min'] * np.pi,
-        CONFIG['hydrogen']['solver']['directions']['max'] * np.pi,
+    wave_directions = np.deg2rad(
+        np.linspace(
+        CONFIG['hydrogen']['solver']['directions']['min'],
+        CONFIG['hydrogen']['solver']['directions']['max'],
         CONFIG['hydrogen']['solver']['directions']['steps'],
-    ),
+    )),
     water_depth = np.inf,
     rho = CONFIG['hydrogen']['hydro_statics']['rho'],
     n_jobs = CONFIG['hydrogen']['solver']['runtime']['threads']
