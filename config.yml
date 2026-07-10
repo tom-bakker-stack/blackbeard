@@ -1,4 +1,24 @@
 resources: resources
+
+# Hull source selection.
+#   wigley -> generate a standard, shareable modified-Wigley benchmark hull
+#             analytically (no proprietary CAD or licensed coefficients needed).
+#   cad    -> load the CAD mesh defined in the `cad` block below (local use only;
+#             the STL and its hydro-coefficients are not redistributable).
+hull:
+  source: wigley
+  wigley:
+    # Journee (1992) modified Wigley hull benchmark parameters.
+    B: 0.3       # Breadth [m]
+    L: 3.0       # Length [m]
+    d: 0.1875    # Draft / submerged depth [m]
+    c1: 0.2      # First hull shape coefficient
+    c2: 0.0      # Second hull shape coefficient
+    c3: 1.0      # Third hull shape coefficient
+    l_res: 100   # Longitudinal mesh resolution (divisions along length)
+    c_res: 25    # Cross-sectional mesh resolution (divisions across half-beam)
+    com: [0.0, 0.0, -0.1248]  # Centre of mass / rotation centre (midship waterline)
+
 cad:
   ship_model: CAD/Hull_cleaned.stl
   scale: 0.001
@@ -12,9 +32,9 @@ hydrogen:
   out: hydro-out
   solver:
     frequencies:
-      min: 0.05 # units of [rad/s]
-      max: 4.5 # units of [rad/s]
-      steps: 80 # Resolution 
+      min: 0.05   # units of [rad/s]
+      max: 12     # units of [rad/s]
+      steps: 100  # Resolution 
 
     directions:
       min: 0 # degrees
@@ -57,3 +77,30 @@ hydrogen:
       added_mass: A
       radiation_damping: B
       excitation_force: F
+
+# Time-domain simulation (simplified, linearised — see README).
+simulation:
+  waves:
+    Hs: 0.084            # Significant wave height [m]
+    Tp: 0.642           # Peak wave period [s] (fp ≈ 0.117 Hz)
+    components: 120     # Slightly increased for smoother spectral resolution
+    f_min: 0.38        # Lower frequency bound [Hz]
+    f_max: 1.64        # Upper frequency bound [Hz]
+  damping:
+    C1: 0.05             # ~5% of critical at f_min
+    C2: 0.10             # ~10% of critical at f_max
+  time:
+    dt: 0.01            # Reduced to 0.05s to safely resolve f_max and hull acceleration
+    t_end: 100          # Simulation end time [s]
+  initial:
+    eta: [0, 0, 0, 0, 0, 0]  
+    v:   [0, 0, 0, 0, 0, 0]  
+  seed: 0               
+  results_dir: resources/results
+
+
+viz:
+  ship:
+    backend: vtk        # Mesh viewer backend: vtk | matplotlib
+  coeffs:
+    n_interp: 1000      # Points on the interpolated coefficient curves

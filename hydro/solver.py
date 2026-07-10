@@ -6,7 +6,7 @@ import numpy as np
 import capytaine as cpt
 from capytaine.io.xarray import separate_complex_values
 from xarray import Dataset
-from hydrogen.process_hydrodata import process
+from hydro.process import process
 
 # Latest setup of BEM solver capyatine
 # Default in Capytaine 2.3

@@ -1,6 +1,5 @@
 import pandas as pd
 import numpy as np
-from functools import partial
 
 def pivot(df: pd.DataFrame, col: str, re: bool, column_map: dict, dof_map: dict) -> pd.DataFrame:
     # Data in df should contain the same components as [3]

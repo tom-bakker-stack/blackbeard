@@ -8,8 +8,5 @@ __pycache__/
 # git folder
 .git
 
-# Large dataset too big to copy
-resources/Experimental_dataset_KCS_in_waves
-
-# The validation code does not need to be added
-validate.py
+# Vscdoe
+.vscode/
