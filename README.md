@@ -29,7 +29,7 @@ The only flag is `--config`, which points at a different configuration file.
 ## Hull source
 
 By default the pipeline builds a modified Wigley benchmark hull analytically (`hull.source: wigley`).
-The Wigley hull is defined by a closed-form surface, so no proprietary CAD file or licensed coefficients are required and the whole pipeline is reproducible.
+The Wigley hull is defined by a closed-form surface, so no CAD file or licensed coefficients are required and the whole pipeline is reproducible.
 A CAD path (`hull.source: cad`) is also provided for local use with a supplied mesh.
 
 ![Wigley hull mesh](resources/ship.png)
@@ -166,7 +166,7 @@ The incident wave elevation of the realisation is shown first, followed by the r
 
 ![Simulation results](resources/results/position.png)
 
-The response is stationary and bounded across all six degrees of freedom.
+The response is bounded across all six degrees of freedom.
 The restoring modes — heave, roll and pitch — oscillate at the wave frequency with the amplitude modulation characteristic of an irregular sea.
 The roll amplitude is the largest of the three because the roll natural frequency lies inside the wave band, so the hull responds near resonance.
 Surge, sway and yaw have no hydrostatic restoring, so they drift slowly under the wave load rather than oscillating about a fixed point.
