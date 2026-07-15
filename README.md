@@ -79,13 +79,12 @@ $$
 
 The two coefficients $\mu$ and $\lambda$ are chosen so that the modal damping ratio equals $\zeta_1$ at $\omega_1$ and $\zeta_2$ at $\omega_2$,
 
-$$
-\frac{1}{2}
+$$\frac{1}{2}
 \begin{bmatrix} \omega_1 & 1/\omega_1 \\ \omega_2 & 1/\omega_2 \end{bmatrix}
 \begin{bmatrix} \mu \\ \lambda \end{bmatrix}
 =
-\begin{bmatrix} \zeta_1 \\ \zeta_2 \end{bmatrix}.
-$$
+\begin{bmatrix} \zeta_1 \\ \zeta_2 \end{bmatrix}.$$
+
 
 The target ratios $\zeta_1, \zeta_2$ are set in `config.yml` as `C1` and `C2`; the anchor frequencies are the wave band edges.
 Values around $0.05$ give roughly $5\%$ of critical damping on the heave, roll and pitch modes, which is a realistic light-damping value for ship motions.
