@@ -19,3 +19,10 @@ env/
 .ipynb_checkpoints/
 *.egg-info/
 .idea/
+
+# Proprietary / non-shareable — never commit
+resources/CAD/
+resources/hydro-out/
+resources/hydro-out-cache/
+*.stl
+*.m
