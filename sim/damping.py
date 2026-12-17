@@ -38,8 +38,9 @@ def rayleigh_damping(
     ----------
     https://www.simscale.com/knowledge-base/rayleigh-damping-coefficients/
     """
+    # zeta(w) = mu / (2 w) + lambda * w / 2, so mu pairs with 1/w and lambda with w
     mu, lmbda = jnp.linalg.solve(
-        jnp.array([[w1, 1 / w1], [w2, 1 / w2]], dtype=jnp.float32) / 2,
+        jnp.array([[1 / w1, w1], [1 / w2, w2]], dtype=jnp.float32) / 2,
         jnp.array([C1, C2], dtype=jnp.float32),
     )
     return mu * M + lmbda * G, mu, lmbda

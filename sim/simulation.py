@@ -127,8 +127,9 @@ class Simulation:
         sim = config["simulation"]
         C1, C2 = float(sim["damping"]["C1"]), float(sim["damping"]["C2"])
         # Match the Rayleigh damping ratios across the wave frequency band.
+        # waves.f is in Hz; rayleigh_damping expects rad/s
         D, _, _ = rayleigh_damping(
-            C1, C2, float(waves.f.min()), float(waves.f.max()), ship.M_inf, ship.G.matrix
+            C1, C2, 2 * jnp.pi * float(waves.f.min()), 2 * jnp.pi * float(waves.f.max()), ship.M_inf, ship.G.matrix
         )
         # Building simulation class
         return cls(

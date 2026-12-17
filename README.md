@@ -180,11 +180,11 @@ The peak values below are taken from `resources/results/trajectory.npz`.
 | DOF | Peak response over 100 s |
 | :--- | :---: |
 | Surge | $0.03$ m |
-| Sway | $0.16$ m |
+| Sway | $0.23$ m |
 | Heave | $0.009$ m |
-| Roll | $16^{\circ}$ |
-| Pitch | $1.4^{\circ}$ |
-| Yaw | $46^{\circ}$ |
+| Roll | $17^{\circ}$ |
+| Pitch | $1.5^{\circ}$ |
+| Yaw | $44^{\circ}$ |
 
 Only the first-order (linear) wave excitation is modelled.
 The second-order mean and slow-drift wave forces that bound the horizontal motion of a real free-floating body are not included, and neither is any mooring or heading control.
