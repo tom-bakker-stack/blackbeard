@@ -1,15 +1,17 @@
 # Blackbeard — Ship Hydrodynamics & Seakeeping
 
+University team project (MSc, year 1). This repository holds the hydrodynamic-coefficient extraction and the linear time-domain simulation.
+
 > A 6-DOF ship motion pipeline: from BEM hydrodynamic-coefficient extraction on a Wigley hull to a time-domain seakeeping simulation under irregular (JONSWAP) waves.
 
 The whole pipeline is driven by a single `config.yml` and exposed through one command-line interface.
-The hydrodynamic coefficients are extracted once with a boundary element method (BEM) solver and stored to disk.
+The hydrodynamic coefficients are extracted once with the boundary element method (BEM) solver [Capytaine](https://github.com/capytaine/capytaine) and stored to disk.
 The simulation then loads those coefficients and integrates the ship motion in the time domain under a stochastic sea state.
 
 ## Setup
 
 ```bash
-conda env create -f environment.yaml
+conda env create -f environment.yml
 conda activate blackbeard
 ```
 
@@ -20,10 +22,10 @@ python main.py --help          # list commands
 python main.py show            # display the configured hull mesh
 python main.py generate        # run the BEM solve -> writes coefficient CSVs
 python main.py plot-coeffs     # plot added mass, damping and excitation force
-python main.py simulate        # run the time-domain simulation -> results/
+python main.py simulate        # run the time-domain simulation -> resources/results/
 ```
 
-Every command reads `config.yml`.
+The commands are defined in `main.py`. Every command reads `config.yml`.
 The only flag is `--config`, which points at a different configuration file.
 
 ## Hull source
@@ -88,8 +90,8 @@ The two coefficients $\mu$ and $\lambda$ are chosen so that the modal damping ra
 ```
 
 
-The target ratios $\zeta_1, \zeta_2$ are set in `config.yml` as `C1` and `C2`; the anchor frequencies are the wave band edges.
-Values around $0.05$ give roughly $5\%$ of critical damping on the heave, roll and pitch modes, which is a realistic light-damping value for ship motions.
+The target ratios $\zeta_1, \zeta_2$ are set in `config.yml` as `C1 = 0.05` and `C2 = 0.10`; the anchor frequencies are the lowest and highest wave component frequencies (`sim/simulation.py`).
+These are light damping values, of the order of 5–10% of critical.
 
 ### Time integration
 
@@ -101,7 +103,7 @@ v_{n+1} = v_n + \Delta t \, M_\infty^{-1}\!\left(\tau_n - D\,v_n - G\,\eta_n\rig
 \eta_{n+1} = \eta_n + \Delta t \, v_{n+1}.
 $$
 
-Explicit (forward) Euler is unconditionally unstable for the oscillatory restoring terms and blows the simulation up for the high natural frequencies of a small model hull.
+Explicit (forward) Euler is unstable at any time step for an undamped oscillator, and with only light damping it diverges for the high natural frequencies of a small model hull.
 The semi-implicit scheme stays bounded under the same time step.
 
 ## Waves
@@ -168,9 +170,12 @@ The incident wave elevation of the realisation is shown first, followed by the r
 ![Simulation results](resources/results/position.png)
 
 The response is bounded across all six degrees of freedom.
+The response is not validated against reference RAOs (for example the Journée (1992) Wigley data); the numbers show that the pipeline runs and stays bounded, not that they are accurate.
 The restoring modes — heave, roll and pitch — oscillate at the wave frequency with the amplitude modulation characteristic of an irregular sea.
 The roll amplitude is the largest of the three because the roll natural frequency lies inside the wave band, so the hull responds near resonance.
 Surge, sway and yaw have no hydrostatic restoring, so they drift slowly under the wave load rather than oscillating about a fixed point.
+
+The peak values below are taken from `resources/results/trajectory.npz`.
 
 | DOF | Peak response over 100 s |
 | :--- | :---: |
@@ -188,16 +193,16 @@ The slow drift of surge, sway and yaw should therefore be read as indicative rat
 ## Project structure
 
 ```
-blackbeard/
-  config.py            # typed access to config.yml
-  hull/                # hull construction (Wigley + CAD) and free-surface lid
-  hydro/               # BEM solver, coefficient post-processing, and
-                       #   the coefficient classes (M, G, A, B, F) + Ship
-  sim/                 # waves (JONSWAP), damping, dynamics, Simulation
-  viz/                 # mesh viewer + coefficient/result plots
-  cli.py               # Click CLI: show / generate / simulate / plot-coeffs
-main.py                # thin entry point -> blackbeard.cli
+main.py                # Click CLI: show / generate / simulate / plot-coeffs
+config.py              # typed access to config.yml
 config.yml             # all parameters
+environment.yml        # conda environment
+hull/                  # hull construction (Wigley + CAD) and free-surface lid
+hydro/                 # BEM solve with Capytaine (solver.py), coefficient
+                       #   post-processing, the coefficient classes (M, G, A, B, F) + Ship
+sim/                   # waves (JONSWAP), damping, dynamics, Simulation
+viz/                   # mesh viewer + coefficient/result plots
+resources/             # hull figure and simulation results (trajectory + plots)
 ```
 
 ## Pipeline

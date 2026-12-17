@@ -82,15 +82,15 @@ hydrogen:
 simulation:
   waves:
     Hs: 0.084            # Significant wave height [m]
-    Tp: 0.642           # Peak wave period [s] (fp ≈ 0.117 Hz)
+    Tp: 0.642           # Peak wave period [s] (fp = 1/Tp ≈ 1.56 Hz)
     components: 120     # Slightly increased for smoother spectral resolution
     f_min: 0.38        # Lower frequency bound [Hz]
     f_max: 1.64        # Upper frequency bound [Hz]
   damping:
-    C1: 0.05             # ~5% of critical at f_min
-    C2: 0.10             # ~10% of critical at f_max
+    C1: 0.05             # target damping ratio at the lowest wave frequency
+    C2: 0.10             # target damping ratio at the highest wave frequency
   time:
-    dt: 0.01            # Reduced to 0.05s to safely resolve f_max and hull acceleration
+    dt: 0.01            # Time step [s], small enough to resolve f_max and the hull acceleration
     t_end: 100          # Simulation end time [s]
   initial:
     eta: [0, 0, 0, 0, 0, 0]  
