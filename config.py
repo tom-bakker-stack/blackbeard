@@ -58,7 +58,10 @@ class Config:
         str
             The full path ``<resources>/<hydrogen.out>/<file>``.
         """
-        return os.path.join(self.raw["resources"], self.raw["hydrogen"]["out"], file)
+        folder = os.path.join(self.raw["resources"], self.raw["hydrogen"]["out"])
+        # The output folder is git-ignored, so a fresh clone does not have it yet
+        os.makedirs(folder, exist_ok=True)
+        return os.path.join(folder, file)
 
     def resource_path(self, file: str) -> str:
         """Build a path to a file inside the top-level ``resources`` folder.

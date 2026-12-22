@@ -81,7 +81,6 @@ dependencies:
       - docutils==0.22.4
       - empy==4.2
       - fonttools==4.60.1
-      - glcontext==3.0.0
       - idna==3.11
       - isosurfaces==0.1.2
       - jax==0.8.1
@@ -90,15 +89,11 @@ dependencies:
       - kiwisolver==1.4.9
       - lark-parser==0.12.0
       - lz4==4.4.5
-      - manim==0.19.0
-      - manimpango==0.6.1
       - mapbox-earcut==2.0.0
       - markdown-it-py==4.0.0
       - matplotlib==3.10.7
       - mdurl==0.1.2
       - ml-dtypes==0.5.4
-      - moderngl==5.12.0
-      - moderngl-window==3.1.1
       - networkx==3.5
       - numpy==2.3.4
       - opt-einsum==3.4.0
@@ -107,7 +102,6 @@ dependencies:
       - pooch==1.8.2
       - pycairo==1.29.0
       - pydub==0.25.1
-      - pyglet==1.5.31
       - pyglm==2.8.2
       - pyobjc-core==12.1
       - pyobjc-framework-cocoa==12.1
@@ -139,4 +133,3 @@ dependencies:
       - watchdog==6.0.0
       - xarray==2025.10.1
       - zstandard==0.25.0
-prefix: /opt/homebrew/anaconda3/envs/blackbeard
