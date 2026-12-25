@@ -83,7 +83,7 @@ The two coefficients $\mu$ and $\lambda$ are chosen so that the modal damping ra
 
 ```math
 \frac{1}{2}
-\begin{bmatrix} \omega_1 & 1/\omega_1 \\ \omega_2 & 1/\omega_2 \end{bmatrix}
+\begin{bmatrix} 1/\omega_1 & \omega_1 \\ 1/\omega_2 & \omega_2 \end{bmatrix}
 \begin{bmatrix} \mu \\ \lambda \end{bmatrix}
 =
 \begin{bmatrix} \zeta_1 \\ \zeta_2 \end{bmatrix}.
